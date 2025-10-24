@@ -15,6 +15,10 @@ namespace C__Exam.Questions
         public Answer[]? AnswerList { get; set; }
         public int RightAnswer { get; set; }
 
+        protected Question()
+        {
+            
+        }
         protected Question(string header, string body, decimal marks  , int rightAnswer)
         {
             Header = header;
@@ -22,6 +26,8 @@ namespace C__Exam.Questions
             Marks = marks;
             RightAnswer = rightAnswer;
         }
+
+        public  abstract  Question CreateQuestion();
 
         public  void ShowQuestion()
         {

@@ -18,7 +18,7 @@ namespace C__Exam.Subjects
             Name = name;
             Id = id;
         }
-        public Exam.Exam CreateExam(ExamTypes examType , int questionNumbers = 3)
+        public Exam.Exam CreateExam(ExamTypes examType , int questionNumbers )
         {
             this.Exam = examType == ExamTypes.Practical
                 ? new Practical(DateTime.Now, questionNumbers)
@@ -32,15 +32,17 @@ namespace C__Exam.Subjects
             return $"id = {Id} ,Name = {Name} \nExam = {Exam?.ToString()} ";
         }
 
+
+        public void ShowExam (){
+            this?.Exam?.ShowExam();
+        }
         public object Clone()
         {
-            SubjectInit subjectInit = new SubjectInit();
-            return  subjectInit.CreateSubject(
+            return SubjectInit.CreateSubject(
                 this.Id,
                 this.Name,
                 this.Exam is Practical ? ExamTypes.Practical : ExamTypes.Final,
-                this.Exam.getQuestions(),
-                this.Exam.getQuestions().Count
+                this.Exam.getQuestions()
             );
         }
 
